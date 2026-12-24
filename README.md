@@ -102,4 +102,7 @@ tools/score_original.sh policies/nut_thread/005650.ckpt 2048 2 0        # episod
 - [docs/task_spec.md](docs/task_spec.md): the task and the physics, number by number
 - [docs/ptxas_bug/](docs/ptxas_bug/README.md): a compiler bug that crashes the physics kernel without fast-math, with a one-file example
 
-What comes from others, and under which licence: [THIRD_PARTY.md](THIRD_PARTY.md).
+## Licence
+
+[BSD 3-Clause](LICENSE), the same as the original: [UW Lab](https://github.com/UW-Lab/UWLab) by the UW Lab Project Developers,
+which the task, its scene and the start states come from. What comes from others is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
