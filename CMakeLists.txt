@@ -17,7 +17,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 include(FetchContent)
 find_package(Git REQUIRED)
 set(BULLET4_REPOSITORY https://github.com/bulletphysics/bullet4.git CACHE STRING "where Bullet 4 comes from")
-set(BULLET4_TAG 923d36612ca3cbe0c7a0193c0f4ccd5d9f5c1da6 CACHE STRING "the version this was tested with")
+set(BULLET4_TAG 61779df8cea96970df6aa49ebe3683de41cfe40b CACHE STRING "the version this was tested with")
 # (SOURCE_SUBDIR: a folder that is not there, so that only the files are fetched and nothing of theirs is built by itself)
 FetchContent_Declare(bullet4 GIT_REPOSITORY ${BULLET4_REPOSITORY} GIT_TAG ${BULLET4_TAG} GIT_SUBMODULES "" SOURCE_SUBDIR files_only)
 FetchContent_Declare(cutlass GIT_REPOSITORY https://github.com/NVIDIA/cutlass.git GIT_TAG v4.9.0 GIT_SHALLOW TRUE GIT_SUBMODULES ""

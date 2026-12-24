@@ -1,7 +1,7 @@
 # From others
 
-**Fetched when building, not part of this repository:** [Bullet 4](https://github.com/bulletphysics/bullet4) with [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo) (Apache 2.0)
-and [NVIDIA CUTLASS](https://github.com/NVIDIA/cutlass) (BSD 3-Clause).
+**Fetched when building, not part of this repository:** [Bullet 4](https://github.com/bulletphysics/bullet4) with [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo) (Apache 2.0; its parts
+from others are in its [LICENSES](https://github.com/bulletphysics/bullet4/tree/main/LICENSES)) and [NVIDIA CUTLASS](https://github.com/NVIDIA/cutlass) (BSD 3-Clause).
 `patches/mmp_ppo_log_std_head.patch` changes a copy of `mmp_ppo`; like the code it changes, it is under Apache 2.0.
 
 **Used for the path-traced film only:** the path tracer of [Metamorphysics](https://github.com/bulletphysics/metamorphysics) (Apache 2.0).

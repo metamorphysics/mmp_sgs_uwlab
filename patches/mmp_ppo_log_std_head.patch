@@ -1,8 +1,8 @@
-A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made against Bullet 4 923d366).
+A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made against Bullet 4 61779df).
 
 --- a/include/mmp_ppo.h
 +++ b/include/mmp_ppo.h
-@@ -16,7 +16,8 @@
+@@ -19,7 +19,8 @@
  typedef enum MmpPpoStdMode {
    MMP_PPO_STD_SCALAR = 0,           // State-independent std vector (rsl_rl GaussianDistribution; Go2, MicroDuck, G1)
    MMP_PPO_STD_HETEROSCEDASTIC = 1,  // State-dependent linear std head (rsl_rl HeteroscedasticGaussianDistribution; Wuji)
@@ -14,7 +14,7 @@ A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made aga
  typedef enum MmpPpoObsNormMode {
 --- a/src/MMP_PPO.cu
 +++ b/src/MMP_PPO.cu
-@@ -164,8 +164,16 @@
+@@ -166,8 +166,16 @@
    float max_lr = 1.0e-2f;
  };
  __device__ __forceinline__ float clamp_std(float s, const Dist& d) { return fminf(fmaxf(s, d.std_min), d.std_max); }
@@ -31,7 +31,7 @@ A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made aga
    if (d.std_mode == MMP_PPO_STD_LOG_STD) return clamp_std(expf(bias), d);
    return clamp_std(bias, d);
  }
-@@ -219,7 +227,7 @@
+@@ -221,7 +229,7 @@
    for (int q = 0; q < AO; ++q) {
      const int k = tid + q * ACT_ROWS, r = k / AO, j = k - r * AO;
      if (k < nr * AO) {
@@ -40,7 +40,7 @@ A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made aga
        s_o[r * LD + j] = o_val + b_a[j];
      }
    }
-@@ -242,7 +250,7 @@
+@@ -244,7 +252,7 @@
          const bool real = j + q < Ar;  // (the padding: mean 0, std 1, action 0, no log-probability)
          const float mu = real ? o[j + q] : 0.0f;
          const float raw_s = o[AP + j + q];
@@ -49,7 +49,7 @@ A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made aga
          o[j + q] = mu;
          o[AP + j + q] = s;
          a[j + q] = real ? mu + s * e[q] : 0.0f;
-@@ -610,8 +618,8 @@
+@@ -612,8 +620,8 @@
            gs = 0.0f;
          } else {
            if (dist.bounds > 0.0f) gm += 2.0f * dist.bounds * (mu - fminf(fmaxf(mu, -dist.bounds_limit), dist.bounds_limit)) * inv_n;
@@ -60,7 +60,7 @@ A state-dependent log-std head for mmp_ppo, as rsl_rl's std_type "log" (made aga
              const bool inside = raw >= dist.std_min && raw <= dist.std_max;
              gs = inside ? (g_lp * (d[j] * d[j] * iv - 1.0f) - ecoef * inv_n) : 0.0f;
            } else {
-@@ -624,7 +632,7 @@
+@@ -626,7 +634,7 @@
        sum[NB + j] = gm;
        sum[NB + AP + j] = gs;
        o[j] = gm;  // (only this thread reads its row of s_t)
