@@ -102,5 +102,5 @@ one of them and not in the other:
   was trained with: after either stage a good half of its success is gone under Newton's method, and comes back there
   within some hundred updates.
 
-The stock Bullet 4 engine is there too (`--engine bullet`), with the same joint limits. The first complete port ran on it; the thread
+The stock [Bullet 4](https://github.com/bulletphysics/bullet4) engine is there too (`--engine bullet`), with the same joint limits. The first complete port ran on it; the thread
 kernel replaced it for speed and trains everything since.

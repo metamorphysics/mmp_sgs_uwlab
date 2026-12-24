@@ -1,7 +1,8 @@
 # Where the speed comes from
 
 The nut-threading policy trains in 18.7 minutes on one RTX 5090; the original took 124 hours on four L40S. This document takes that apart:
-what each change gives by itself, what gave nothing, and what stock Bullet 4 could use. How the port was made and how good the policy is:
+what each change gives by itself, what gave nothing, and what stock
+[Bullet 4](https://github.com/bulletphysics/bullet4) could use. How the port was made and how good the policy is:
 [port_report.md](port_report.md).
 
 **In short**
@@ -133,13 +134,13 @@ Kernel times of stock Bullet 4 on this task, 4,096 worlds, 14.0 ms a tick (`nsys
 
 **Worth doing**, the surest first:
 
-1. **Two fixes in `extras/mmp_ppo`** (Bullet 4's copy has both problems; read in the source):
+1. **Two fixes in [`extras/mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo)** (Bullet 4's copy has both problems; read in the source):
    - Direct minibatches scramble the inputs for some observation widths. Rows are written in multiples of 4 numbers and read in multiples of 8, so
      a width that is 1 to 4 above a multiple of 8 (33 to 36, say) goes wrong without a word. Pad the rows to 8, or refuse such widths.
    - There is no state-dependent log-std head, which this task needs. `patches/mmp_ppo_log_std_head.patch` applies cleanly (dry run).
 2. **A screw thread as a shape of its own**: nut and bolt as points against a signed distance, as `threadContacts()` does here. It removes most of the
    464 pairs a world. If collision cost nothing, a tick would be 1.7 times faster; fewer contacts also help the solver and the sorting. Bullet 4's own
-   distance fields (`examples/sdf_gear`) and the screw joint of `examples/nist_nutbolt` go the same way; we have not tried either on this task.
+   distance fields ([`examples/sdf_gear`](https://github.com/bulletphysics/bullet4/tree/main/examples/sdf_gear)) and the screw joint of [`examples/nist_nutbolt`](https://github.com/bulletphysics/bullet4/tree/main/examples/nist_nutbolt) go the same way; we have not tried either on this task.
 3. **Solve a small world in one launch.** Robots that touch nothing movable already get all their push passes in one launch (`solveIsolatedKernel`). A robot
    with a nut in its hand does not, although in training no other robot can touch that nut. Extending it to "a robot and the bodies only it can
    touch" goes for the 39 %. An idea; not measured.

@@ -12,8 +12,8 @@ coding agent wrote under a person's direction.
 [![The policy in the original environment](docs/nut_thread.jpg)](docs/nut_thread.mp4)
 
 *The policy in the original, unmodified environment, drawn by Newton's viewer as the physics sees it: the shapes it collides
-with ([film](docs/nut_thread.mp4)). The same episode [side by side](docs/nut_thread_side_by_side.mp4) with Metamorphysics'
-path tracer.*
+with ([film](docs/nut_thread.mp4)). The same episode [side by side](docs/nut_thread_side_by_side.mp4) with
+[Metamorphysics](https://github.com/bulletphysics/metamorphysics)' path tracer.*
 
 | | original | here |
 |---|---|---|
@@ -42,7 +42,8 @@ a number the agent can check by itself:
 
 1. **Read the task from the running environment**, not from its documentation: every constant, and recorded episodes
    (`reference/`).
-2. **Port it on stock Bullet 4 with `mmp_ppo`** and compare single steps until the formulas agree (`build/parity`).
+2. **Port it on stock [Bullet 4](https://github.com/bulletphysics/bullet4) with its PPO,
+   [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo),** and compare single steps until the formulas agree (`build/parity`).
 3. **Train, and score in the original at once.** Play one policy from the same starts in both; where the outcomes differ, the
    physics differs (`tools/transfer.sh`). This found nearly every mistake.
 4. **Then make it fast**, one measured change at a time. Here a physics kernel for this one scene gave 7 times, more worlds
@@ -59,7 +60,7 @@ export PATH=/usr/local/cuda/bin:$PATH        # if nvcc is not found
 cmake -B build && cmake --build build -j
 ```
 
-The first command fetches fixed versions of Bullet 4 (which has `mmp_ppo`) and [CUTLASS](https://github.com/NVIDIA/cutlass)
+The first command fetches fixed versions of [Bullet 4](https://github.com/bulletphysics/bullet4) (which has `mmp_ppo`) and [CUTLASS](https://github.com/NVIDIA/cutlass)
 into `build/_deps`. For copies you have already, add `-DFETCHCONTENT_SOURCE_DIR_BULLET4=/path/to/bullet4` or
 `-DFETCHCONTENT_SOURCE_DIR_CUTLASS=/path/to/cutlass`. For another GPU than the one in the machine, add its architecture, such as
 `-DCMAKE_CUDA_ARCHITECTURES=89`.
@@ -106,3 +107,6 @@ tools/score_original.sh policies/nut_thread/005650.ckpt 2048 2 0        # episod
 
 [BSD 3-Clause](LICENSE), the same as the original: [UW Lab](https://github.com/UW-Lab/UWLab) by the UW Lab Project Developers,
 which the task, its scene and the start states come from. What comes from others is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+[Bullet 4](https://github.com/bulletphysics/bullet4), with [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo), and [Metamorphysics](https://github.com/bulletphysics/metamorphysics)
+are projects of their own, under Apache 2.0. Questions and changes to the physics engine, the learner or the path tracer belong there.

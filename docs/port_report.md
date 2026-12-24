@@ -2,7 +2,7 @@
 
 The task is `UW-Nut-Thread-Ur7e-v0` of SGS UW Lab: a UR7e with a Robotiq 2F-85 gripper picks up an M16 nut and turns it
 onto a bolt. The original trains in Isaac Lab on Newton with PyTorch. This port trains it in one C++/CUDA program with
-Metamorphysics' PPO (`mmp_ppo`) and a physics kernel of its own; no PyTorch, Isaac Lab or Newton. The policy goes back
+[Metamorphysics](https://github.com/bulletphysics/metamorphysics)' PPO ([`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo)) and a physics kernel of its own; no PyTorch, Isaac Lab or Newton. The policy goes back
 into the **unmodified original environment**, and every score called "original" below was measured there.
 
 - What the task is, number by number: [task_spec.md](task_spec.md)
@@ -102,7 +102,8 @@ The recipe's policy is in this repository. The other two were development runs a
    the time spent simulating. After 1,250 updates (4 h) it threaded 57 % of the nuts that began on the bolt and none of the others.
 2. **Audit it while it runs.** Every constant of the task was read from the live simulation, not from the documentation,
    and recorded with test episodes to compare with.
-3. **First complete port on stock Bullet 4** (its `nist_nutbolt` example as the starting point): task, observations,
+3. **First complete port on stock [Bullet 4](https://github.com/bulletphysics/bullet4)** (its
+   [`nist_nutbolt`](https://github.com/bulletphysics/bullet4/tree/main/examples/nist_nutbolt) example as the starting point): task, observations,
    rewards and PPO in one CUDA graph. The task's formulas matched the original to 3·10⁻⁶. About 18,700 steps a second on
    a shared GPU, 97 % of it physics: a nut thread made of convex pieces means hundreds of contact pairs a world.
 4. **A physics kernel for this one scene** (`src/thread_world.cuh`): one GPU thread a world, the state in registers, 6 arm

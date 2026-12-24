@@ -1,7 +1,10 @@
 # From others
 
-**Fetched when building, not part of this repository:** Bullet 4 with `mmp_ppo` (Apache 2.0) and NVIDIA CUTLASS (BSD 3-Clause).
+**Fetched when building, not part of this repository:** [Bullet 4](https://github.com/bulletphysics/bullet4) with [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo) (Apache 2.0)
+and [NVIDIA CUTLASS](https://github.com/NVIDIA/cutlass) (BSD 3-Clause).
 `patches/mmp_ppo_log_std_head.patch` changes a copy of `mmp_ppo`; like the code it changes, it is under Apache 2.0.
+
+**Used for the path-traced film only:** the path tracer of [Metamorphysics](https://github.com/bulletphysics/metamorphysics) (Apache 2.0).
 
 **Taken from UW Lab** (https://github.com/UW-Lab/UWLab): the task's constants and formulas, the scene's shapes and masses in
 `generated/`, the start states in `data/reset_bank.bin`, and the look of the scene in `docs/nut_thread.mp4` and `.jpg`. Its licence:
