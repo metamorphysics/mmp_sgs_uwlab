@@ -1,0 +1,5 @@
+/build*/
+/runs/
+/data/*
+!/data/reset_bank.bin
+__pycache__/
