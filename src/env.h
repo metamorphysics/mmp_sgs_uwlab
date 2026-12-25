@@ -27,6 +27,7 @@ struct EnvOptions
 	//	out of the hand for so many steps. The source plays such episodes to their end, with little to learn from.
 	int giveUp = 0;
 	float wind = 0;  // give an episode up when the last wrist joint is this far from 0 [rad]; 0: never
+	int family = -1;              // >= 0: only the source's reset states of this family
 	bool firstOnly = false;       // count only each world's first episode (evaluation: no bias towards short ones)
 };
 
@@ -95,6 +96,8 @@ public:
 	void log(const float* learner);  // an iteration's row, and the sums from zero
 	std::vector<float> rows(int& count);   // reads the log (waits): count iterations so far; the last kLogRows are kept
 	const std::vector<WorldParams>& hostParams() const { return m_params; }
+	//	The gravity of episodes that begin from now on.
+	void setGravity(float gravity) { o.gravity = gravity; }
 	//	The episodes' length from the stream's next step on.
 	void setEpisode(int steps);
 	//	Of each bank slot: how many episodes have ended, and how many of its last hundred succeeded (waits).

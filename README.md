@@ -65,6 +65,26 @@ into `build/_deps`. For copies you have already, add `-DFETCHCONTENT_SOURCE_DIR_
 `-DFETCHCONTENT_SOURCE_DIR_CUTLASS=/path/to/cutlass`. For another GPU than the one in the machine, add its architecture, such as
 `-DCMAKE_CUDA_ARCHITECTURES=89`.
 
+## Play it, and get in its way
+
+```bash
+build/play                                   # the policy live, in Bullet 4's example browser
+build/play --episodes 2048                   # no window: its success rate, in about 5 seconds
+```
+
+[![The policy in Bullet 4's example browser](docs/play.jpg)](src/nut_thread_example.cpp)
+
+Right-drag pulls the nut out of the hand, shoves the arm, or slides the board away while the policy threads. "Evaluate" scores
+the policy on 2,048 episodes beside the one you watch. Both commands take a checkpoint of your own as the first argument;
+`--robots 16` shows more of them, `--viewer pathtracer` draws them with the path tracer, `--help` lists the rest.
+
+This is the port's own physics: quick to try, and no UW Lab needed. It gives the policy 90.8 % (32,768
+episodes, mean actions), close to the original environment's 90.6 %. That one is the number that counts; how to get it is below.
+
+The window is a normal `b4::Example` ([`src/nut_thread_example.cpp`](src/nut_thread_example.cpp)) in the stock
+[example browser](https://github.com/bulletphysics/bullet4/tree/main/examples/browser). `-DNUT_THREAD_WINDOW=OFF` builds
+`play` without it, for a machine with no screen.
+
 ## Train
 
 ```bash
@@ -91,6 +111,7 @@ tools/score_original.sh policies/nut_thread/005650.ckpt 2048 2 0        # episod
 | `src/train.cu`, `env.cu`, `task.cuh` | the trainer, the episodes, the task's formulas |
 | `src/thread_world.cu`, `.cuh` | the physics for this scene: Newton's method and Gauss–Seidel sweeps |
 | `src/bullet4_world.cu` | the first port's physics, stock Bullet 4 (`--engine bullet`) |
+| `src/play.cpp`, `player.cu`, `nut_thread_example.cpp` | the policy at work: scored, or live in Bullet 4's example browser |
 | `src/bridge.cu` | the scripted demonstrations |
 | `src/parity.cu`, `replay.cu`, `bench.cu`, `probe.cu` | checks against the original, replays of recorded episodes, timings |
 | `reference/` | what runs in the original environment: recording from it, scoring in it |

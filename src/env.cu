@@ -293,6 +293,17 @@ Environment::Environment(int worlds, const EnvOptions& options, cudaStream_t s) 
 	in.read(reinterpret_cast<char*>(bank.data()), bank.size() * sizeof(float));
 	if (!in)
 		throw std::runtime_error(o.bank + " is cut short");
+	if (o.family >= 0)
+	{
+		std::vector<float> some;
+		for (int k = 0; k < shape[0]; ++k)
+			if (int(bank[size_t(k) * kBankRow + kFamily]) == o.family)
+				some.insert(some.end(), bank.begin() + size_t(k) * kBankRow, bank.begin() + size_t(k + 1) * kBankRow);
+		if (some.empty())
+			throw std::runtime_error("no reset states of family " + std::to_string(o.family) + " in " + o.bank);
+		bank.swap(some);
+		shape[0] = int(bank.size() / kBankRow);
+	}
 	if (!o.bridge.empty())
 	{
 		std::ifstream more(o.bridge, std::ios::binary);

@@ -4,6 +4,7 @@
 #include "bullet4_world.h"
 #include "thread_world.h"
 #include "env.h"
+#include "checkpoint.h"
 #include "bullet4/parallel/cuda_array.h"
 #include "mmp_ppo.h"
 #include <chrono>
@@ -76,63 +77,6 @@ std::vector<int> sizes(const std::string& list)
 		throw std::runtime_error("bad layer sizes: " + list);
 	return v;
 }
-
-//	What a checkpoint holds: enough to go on training, and for tools/export_policy.py to read the actor.
-struct Checkpoint
-{
-	std::vector<int> hidden, dims;       // dims: mmp_ppo_dims'
-	std::vector<long long> layout;       // offsets of the weights and biases, the actor's layers then the critic's
-	std::vector<float> params, m, v, norm;
-	float stepRate[2] = {};
-	double normCount = 0;
-	int iteration = 0;
-
-	template <class T>
-	static void put(std::ofstream& f, const std::vector<T>& x)
-	{
-		const int64_t n = int64_t(x.size());
-		f.write(reinterpret_cast<const char*>(&n), 8);
-		f.write(reinterpret_cast<const char*>(x.data()), std::streamsize(n * sizeof(T)));
-	}
-	template <class T>
-	static void get(std::ifstream& f, std::vector<T>& x)
-	{
-		int64_t n = 0;
-		f.read(reinterpret_cast<char*>(&n), 8);
-		if (!f || n < 0 || n > (int64_t(1) << 30))
-			throw std::runtime_error("a damaged checkpoint");
-		x.resize(size_t(n));
-		f.read(reinterpret_cast<char*>(x.data()), std::streamsize(n * sizeof(T)));
-	}
-	void write(const std::string& path) const
-	{
-		{
-			std::ofstream f(path + ".part", std::ios::binary);
-			f.write("NUTPPO01", 8);
-			put(f, hidden), put(f, dims), put(f, layout), put(f, params), put(f, norm), put(f, m), put(f, v);
-			f.write(reinterpret_cast<const char*>(&normCount), 8);
-			f.write(reinterpret_cast<const char*>(stepRate), 8);
-			f.write(reinterpret_cast<const char*>(&iteration), 4);
-			if (!f)
-				throw std::runtime_error("cannot write " + path);
-		}
-		std::filesystem::rename(path + ".part", path);
-	}
-	void read(const std::string& path)
-	{
-		std::ifstream f(path, std::ios::binary);
-		char magic[8] = {};
-		f.read(magic, 8);
-		if (!f || std::memcmp(magic, "NUTPPO01", 8))
-			throw std::runtime_error("no checkpoint at " + path);
-		get(f, hidden), get(f, dims), get(f, layout), get(f, params), get(f, norm), get(f, m), get(f, v);
-		f.read(reinterpret_cast<char*>(&normCount), 8);
-		f.read(reinterpret_cast<char*>(stepRate), 8);
-		f.read(reinterpret_cast<char*>(&iteration), 4);
-		if (!f)
-			throw std::runtime_error(path + " is cut short");
-	}
-};
 
 void require(int ok, const char* what)
 {
