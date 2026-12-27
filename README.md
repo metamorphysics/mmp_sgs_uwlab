@@ -131,3 +131,19 @@ which the task, its scene and the start states come from. What comes from others
 
 [Bullet 4](https://github.com/bulletphysics/bullet4), with [`mmp_ppo`](https://github.com/bulletphysics/bullet4/tree/main/extras/mmp_ppo), and [Metamorphysics](https://github.com/bulletphysics/metamorphysics)
 are projects of their own, under Apache 2.0. Questions and changes to the physics engine, the learner or the path tracer belong there.
+
+## Citation
+
+If you use this repository, Metamorphysics or Bullet 4, please cite:
+
+```bibtex
+@misc{coumans2026metamorphysicsgpuphysicsengine,
+      title={Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics},
+      author={Erwin Coumans and Eric Heiden and Stan Birchfield},
+      year={2026},
+      eprint={2612.29337},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.29337},
+}
+```
